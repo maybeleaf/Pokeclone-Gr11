@@ -226,7 +226,7 @@ public class PokemonTestFile {
                     search = scan.nextLine();
                     if (search.equals("yes"))
                     {
-                        int pokemonEncounterChance = 10; // rand.nextInt(100);
+                        int pokemonEncounterChance = rand.nextInt(100);
                         {
                             switch (pokemonEncounterChance)
                             {
@@ -407,7 +407,6 @@ class PokemonClass {
     // start battling mechanics
 
 }
-// add a for loop to search for a null location in bag, if there isnt, put in null location in box.
 
 
 class BulbasaurTest extends PokemonClass {
