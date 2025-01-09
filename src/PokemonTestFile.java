@@ -380,8 +380,16 @@ class PokemonClass {
             tempB = pokeBag[slotB].deepCopy();
         }
 
-        pokeBag[slotA] = tempB;
-        pokeBag[slotB] = tempA;
+
+        pokeBag[slotA].pokemonLevel = tempB.pokemonLevel;
+        pokeBag[slotA].pokemonHealth = tempB.pokemonHealth;
+        pokeBag[slotA].pokemonEXP = tempB.pokemonEXP;
+        pokeBag[slotA].pokemonName = tempB.pokemonName;
+
+        pokeBag[slotB].pokemonLevel = tempA.pokemonLevel;
+        pokeBag[slotB].pokemonHealth = tempA.pokemonHealth;
+        pokeBag[slotB].pokemonEXP = tempA.pokemonEXP;
+        pokeBag[slotB].pokemonName = tempA.pokemonName;
     }
 
 
