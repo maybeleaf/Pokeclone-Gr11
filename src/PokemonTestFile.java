@@ -33,7 +33,7 @@ public class PokemonTestFile {
         for (int x = 0; x < pokeBag.length; x++) {
             for (int y = x + 1; y < pokeBag.length; y++) {
                 if (pokeBag[y] != null && pokeBag[x].pokemonName.equals(pokeBag[y].pokemonName)) {
-                    pokeBag[y] = pokeBag[x].duplicatePokemon(); // Create a new copy of the duplicate Pokémon
+                    pokeBag[y] = pokeBag[x].deepCopy(); // Create a new copy of the duplicate Pokémon
                 }
             }
 
@@ -327,7 +327,7 @@ class PokemonClass {
         }
     }
 
-    // Leveling up the Pokémon
+
     public void levelUp() {
         this.pokemonEXP = 0;
         this.pokemonMaxEXP += 20;
@@ -335,67 +335,122 @@ class PokemonClass {
         System.out.println(pokemonName + " Leveled up!");
     }
 
-    // Method to duplicate a Pokémon object
-    public PokemonClass duplicatePokemon() {
-        return new PokemonClass(this.pokemonName, this.pokemonHealth, this.pokemonLevel, this.pokemonEXP);
+
+    public PokemonClass deepCopy() {
+
+        PokemonClass copy;
+        switch (this.pokemonName) {
+            case "Bulbasaur":
+                copy = new BulbasaurTest(this.pokemonName, this.pokemonHealth, this.pokemonLevel, this.pokemonEXP);
+                break;
+            case "Charmander":
+                copy = new CharmanderTest(this.pokemonName, this.pokemonHealth, this.pokemonLevel, this.pokemonEXP);
+                break;
+            // add all other pokemon here
+            default:
+
+                throw new IllegalArgumentException("Unknown pokemon type: " + this.pokemonName);
+        }
+
+
+        copy.pokemonName = this.pokemonName;
+        copy.pokemonHealth = this.pokemonHealth;
+        copy.pokemonLevel = this.pokemonLevel;
+        copy.pokemonEXP = this.pokemonEXP;
+        // add any other properties to be copied
+
+        return copy;
     }
+
 
     // swapping pokemon in slots in pokeBag
-    public static void swapPokemon(PokemonClass[] pokeBag, int a, int b)
-    {
-        // temporary slot
-        PokemonClass tempBag =  pokeBag[a];
-        pokeBag[a] = pokeBag[b];
-        pokeBag[b] = tempBag;
-//        System.out.println("Slot " + a + " " + pokeBag[a].pokemonName);
-//        System.out.println("Slot " + b + " " + pokeBag[b].pokemonName);
+    public static void swapPokemon(PokemonClass[] pokeBag, int slotA, int slotB) {
+        if (slotA < 0 || slotA >= pokeBag.length || slotB < 0 || slotB >= pokeBag.length) {
+            return;
+        }
+
+        PokemonClass tempA = null;
+        PokemonClass tempB = null;
+
+
+        if (pokeBag[slotA] != null) {
+            tempA = pokeBag[slotA].deepCopy();
+        }
+        if (pokeBag[slotB] != null) {
+            tempB = pokeBag[slotB].deepCopy();
+        }
+
+        pokeBag[slotA] = tempB;
+        pokeBag[slotB] = tempA;
     }
 
+
     // swapping pokemon in slots within pokeBag
-    public static void swapBoxPokemon(PokemonClass[] pokeBox, int a, int b)
-    {
-        // temporary slot
-        PokemonClass[] tempBag = new PokemonClass[1];
-        tempBag[0] = pokeBox[a];
-        pokeBox[a] = pokeBox[b];
-        pokeBox[b] = tempBag[0];
+    public static void swapBoxPokemon(PokemonClass[] pokeBox, int a, int b) {
+        if (a < 0 || a >= pokeBox.length || b < 0 || b >= pokeBox.length) {
+            return; // Invalid slots
+        }
+
+        PokemonClass tempA = null;
+        PokemonClass tempB = null;
+
+        // Create deep copies if the slots aren't null
+        if (pokeBox[a] != null) {
+            tempA = pokeBox[a].deepCopy();
+        }
+        if (pokeBox[b] != null) {
+            tempB = pokeBox[b].deepCopy();
+        }
+
+        // Perform the swap with the copies
+        pokeBox[a] = tempB;
+        pokeBox[b] = tempA;
     }
 
     // swapping pokemon from the bag to box
-    public static void swapBagBoxPokemon(PokemonClass[] pokeBox, PokemonClass[] pokeBag, int a, int b)
-    {
-        // temporary slot
-        PokemonClass[] tempBag = new PokemonClass[1];
-        tempBag[0] = pokeBag[a];
-        pokeBag[a] = pokeBox[b];
-        pokeBox[b] = tempBag[0];
+    public static void swapBagBoxPokemon(PokemonClass[] pokeBox, PokemonClass[] pokeBag, int bagIndex, int boxIndex) {
+        if (bagIndex < 0 || bagIndex >= pokeBag.length || boxIndex < 0 || boxIndex >= pokeBox.length) {
+            return; // Invalid slots
+        }
+
+        PokemonClass tempBag = null;
+        PokemonClass tempBox = null;
+
+        // Create deep copies if the slots aren't null
+        if (pokeBag[bagIndex] != null) {
+            tempBag = pokeBag[bagIndex].deepCopy();
+        }
+        if (pokeBox[boxIndex] != null) {
+            tempBox = pokeBox[boxIndex].deepCopy();
+        }
+
+        // Perform the swap with the copies
+        pokeBag[bagIndex] = tempBox;
+        pokeBox[boxIndex] = tempBag;
     }
 
     // add catching -0 make a method in pokemon class -- this weekend
 //
-    public static void catchPokemon(PokemonClass[] pokeBox, PokemonClass[] pokeBag, PokemonClass[] pokemonList, int pokeIndex)
-    {
-        boolean assignedSlot = false;
+    public static void catchPokemon(PokemonClass[] pokeBox, PokemonClass[] pokeBag, PokemonClass[] pokemonList, int pokemonIndex) {
+        // Create a deep copy of the caught pokemon
+        PokemonClass caughtPokemon = pokemonList[pokemonIndex].deepCopy();
 
-        for (int i = 0; i < pokeBag.length && !assignedSlot; i++)
-        {
-            if (pokeBag[i] == null)
-            {
-                pokeBag[i] = pokemonList[pokeIndex];
-                System.out.println("Pokemon is located in slot bag " + i + ": " + pokeBag[i].pokemonName);
-                assignedSlot = true;
+        // First try to add to the bag
+        boolean addedToBag = false;
+        for (int i = 0; i < pokeBag.length; i++) {
+            if (pokeBag[i] == null) {
+                pokeBag[i] = caughtPokemon;
+                addedToBag = true;
+                break;
             }
         }
-        if (!assignedSlot)
-        {
-            // Only enter the pokeBox loop if the pokeBag is full
-            for (int x = 0; x < pokeBox.length && !assignedSlot; x++)
-            {
-                if (pokeBox[x] == null)
-                {
-                    pokeBox[x] = pokemonList[pokeIndex];
-                    System.out.println("Pokemon is located in slot box " + x + ": " + pokeBox[x].pokemonName);
-                    assignedSlot = true;
+
+        // If bag is full, add to box
+        if (!addedToBag) {
+            for (int i = 0; i < pokeBox.length; i++) {
+                if (pokeBox[i] == null) {
+                    pokeBox[i] = caughtPokemon;
+                    break;
                 }
             }
         }

@@ -20,7 +20,6 @@ public class testing extends Application {
     /*
     TODO:
      - Finish Drawing Map - Today *
-     - Add Overlay Graphics on the Background - Today *
      - Add a Box - Today/Thursday*
      - Add pokemon swapping - Thursday
      - Add fighting with trainers
@@ -102,7 +101,7 @@ public class testing extends Application {
         for (int x = 0; x < pokeBag.length; x++) {
             for (int y = x + 1; y < pokeBag.length; y++) {
                 if (pokeBag[y] != null && pokeBag[x].pokemonName.equals(pokeBag[y].pokemonName)) {
-                    pokeBag[y] = pokeBag[x].duplicatePokemon(); // Create a new copy of the duplicate Pokémon
+                    pokeBag[y] = pokeBag[x].deepCopy(); // Create a new copy of the duplicate Pokémon
                 }
             }
 
@@ -119,15 +118,6 @@ public class testing extends Application {
         uiBox.setFill(Color.ROSYBROWN);
         battleRoot.getChildren().add(uiBox);
 
-        // catch button option
-        Button catchingButton = new Button();
-        catchingButton.setLayoutX(630);
-        catchingButton.setLayoutY(570);
-        catchingButton.setText("Catch");
-        catchingButton.setPrefWidth(200);  // Set preferred width to 150 pixels
-        catchingButton.setPrefHeight(100);
-        catchingButton.setOnAction(e -> catchOption = true);
-        battleRoot.getChildren().add(catchingButton);
 
         // bag button option
         Button pokemonButton = new Button();
@@ -139,6 +129,15 @@ public class testing extends Application {
         pokemonButton.setOnAction(e -> pokemonOption = true);
         battleRoot.getChildren().add(pokemonButton);
 
+        // bag close button option
+//        Button pokemonCloseButton = new Button();
+//        pokemonCloseButton.setLayoutX(604);
+//        pokemonCloseButton.setLayoutY(650);
+//        pokemonCloseButton.setText("Pokemon");
+//        pokemonCloseButton.setPrefWidth(100);  // Set preferred width to 150 pixels
+//        pokemonCloseButton.setPrefHeight(50);
+//        pokemonCloseButton.setOnAction(e -> pokemonOption = false);
+
 
 
         // Pokemon Bag Screen Setup
@@ -147,6 +146,12 @@ public class testing extends Application {
         Rectangle pokemonBagBorder = new Rectangle(208, 208, 800, 800);
         pokemonBagBorder.setFill(Color.TEAL);
         pokemonRoot.getChildren().add(pokemonBagBorder);
+
+        Group pokeBagRoot = new Group();
+        Scene pokemonBagScene = new Scene(pokeBagRoot, 832, 832);
+//        Rectangle pokemonBagBorder = new Rectangle(208, 208, 800, 800);
+//        pokemonBagBorder.setFill(Color.TEAL);
+//        pokemonRoot.getChildren().add(pokemonBagBorder);
 
 // ******************************************
 //             Map Section Setup
@@ -165,10 +170,10 @@ public class testing extends Application {
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0},
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+                {0, 2, 0, 0, 0, 0, 0, 0, 0, 5, 5, 5, 0},
                 {0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                 {0, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0},
+                {0, 2, 2, 2, 1, 0, 0, 4, 4, 4, 4, 0, 0},
                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
         };
 
@@ -177,13 +182,17 @@ public class testing extends Application {
             for (int col = 0; col < villageMap[0].length; col++) {
                 Rectangle r = new Rectangle(col * 64, row * 64, 64, 64);
                 if (villageMap[row][col] == 0) {
-                    r.setFill(Color.GREEN);
+                    r.setFill(Color.GREEN); // walkable path
                 } else if (villageMap[row][col] == 1) {
-                    r.setFill(Color.BLUE);
+                    r.setFill(Color.BLUE); // grass
                 } else if (villageMap[row][col] == 2) {
-                    r.setFill(Color.RED);
+                    r.setFill(Color.RED); // right block
                 } else if (villageMap[row][col] == 3){
-                    r.setFill(Color.PURPLE);
+                    r.setFill(Color.PURPLE); // left block
+                } else if (villageMap[row][col] == 4){
+                    r.setFill(Color.DARKCYAN); // down block
+                } else if (villageMap[row][col] == 5){
+                    r.setFill(Color.CORNFLOWERBLUE); // up block
                 }
                 villageRoot.getChildren().add(r);
             }
@@ -235,7 +244,13 @@ public class testing extends Application {
         pokemonBagOpenButton1.setText("Pokemon");
         pokemonBagOpenButton1.setPrefWidth(100);  // Set preferred width to 150 pixels
         pokemonBagOpenButton1.setPrefHeight(50);
-        pokemonBagOpenButton1.setOnAction(e -> pokemonBagOpen = true);
+        pokemonBagOpenButton1.setOnAction(e -> {
+
+            pokemonBagOpen = true;
+//            x = previousX;
+//            y = previousY;
+
+        });
         villageRoot.getChildren().add(pokemonBagOpenButton1);
 
 
@@ -246,7 +261,13 @@ public class testing extends Application {
         pokemonBagOpenButton2.setText("Pokemon");
         pokemonBagOpenButton2.setPrefWidth(100);  // Set preferred width to 150 pixels
         pokemonBagOpenButton2.setPrefHeight(50);
-        pokemonBagOpenButton2.setOnAction(e -> pokemonBagOpen = true);
+        pokemonBagOpenButton2.setOnAction(e -> {
+
+            pokemonBagOpen = true;
+//            x = previousX;
+//            y = previousY;
+
+        });
         route1Root.getChildren().add(pokemonBagOpenButton2);
 
         // Create and add the Exit button first
@@ -261,25 +282,24 @@ public class testing extends Application {
         pokemonBagCloseButton1.setOnAction(e -> {
             // Set the bag to closed
             pokemonBagOpen = false;
-
+            pokemonOption = false;
             // Restore player movement speed
             playerSpeed = 3.0;
-
             // Transition to the previous scene based on where the player was
             if (wasInVillage.equals("village")) {
                 primaryStage.setScene(village);
-                x = previousX;  // Restore player position
-                y = previousY;
+//                x = previousX;  // Restore player position
+//                y = previousY;
             } else if (wasInVillage.equals("route1")) {
                 primaryStage.setScene(route1);
-                x = previousX;  // Restore player position
-                y = previousY;
+//                x = previousX;  // Restore player position
+//                y = previousY;
             }
             // add all other map locations here
 
             // Reset flags related to battle and options
-            battlePhase = false;
-            pokemonOption = false;
+
+//            pokemonOption = false;
         });
 
 // ******************************************
@@ -364,7 +384,8 @@ public class testing extends Application {
         {
             @Override
             public void handle(long now) {
-
+                System.out.println("POkemonBag: " + pokemonBagOpen);
+                System.out.println("pokemonoption]: " + pokemonOption);
 // ******************************************
 //    Player Movement & Graphic Overlay
 // ******************************************
@@ -506,8 +527,9 @@ public class testing extends Application {
 // ******************************************
                     if (waitingTimer > 0) {
                         pokemonEncounterChance = 0;
-                        // Increment waitingTimer
+                        // Increment waitingTimer*
                         waitingTimer++;
+                        System.out.println("Waiting Timer: " + waitingTimer);
                         System.out.println("Waiting Timer: " + waitingTimer);
 
                         // After a short delay (e.g., 10 ticks), show the message
@@ -548,10 +570,16 @@ public class testing extends Application {
 // ******************************************
                     if (pokemonOption)
                     {
-                        pokemonRoot.getChildren().clear();
+                        pokemonEncounterChance = 0;
                         if (!primaryStage.getScene().equals(pokemonBag)) {
                             primaryStage.setScene(pokemonBag);
                         }
+
+                        pokemonRoot.getChildren().clear();
+                        battleRoot.getChildren().add(pokemonBagCloseButton1);
+                        // Re-add the exit button after clearing the root container
+
+//                        pokemonRoot.getChildren().add(pokemonBagCloseButton1);
 
                         int slotx = 50;
 
@@ -594,6 +622,29 @@ public class testing extends Application {
                         }
 
                     }
+//                    if (!pokemonOption) {
+//                        // Clear the root after the bag is closed
+//                        pokemonRoot.getChildren().clear();
+//
+//                        // If battlePhase is true, we want to go back to the battle
+//                        if (battlePhase) {
+//                            // Transition back to battle phase (ensure battleRoot is updated)
+//                            if (!primaryStage.getScene().equals(battle)) {
+//                                primaryStage.setScene(battle);
+//                            }
+//
+//                            // If you want to reset or reinitialize battle parameters, do it here.
+//                            // e.g., reset some flags or ensure the correct battle screen is shown.
+//                        }
+//                    }
+//                    if (!pokemonOption && battlePhase) {
+//                        // Ensure battle continues as intended
+//                        battlePhase = true;
+//                        // Transition to the battle screen again if not already there
+//                        if (!primaryStage.getScene().equals(battle)) {
+//                            primaryStage.setScene(battle);
+//                        }
+//                    }
 
                     // add fighting option here
                     // add run option here
@@ -603,21 +654,22 @@ public class testing extends Application {
 //    Opening Pokemon Bag Outside of Battle
 // ******************************************
                 if (pokemonBagOpen) {
+                    pokemonEncounterChance = 0;
                     battlePhase = false;
                     pokemonOption = false;
                     // Clear previous content from pokemonRoot after the scene is set
 
                     // Set the scene to the Pokemon bag if it's not already the active scene
-                    if (!primaryStage.getScene().equals(pokemonBag)) {
-                        primaryStage.setScene(pokemonBag);
+                    if (!primaryStage.getScene().equals(pokemonBagScene)) {
+                        primaryStage.setScene(pokemonBagScene);
                     }
+//
+                    pokeBagRoot.getChildren().add(pokemonBagCloseButton1);
 
-                    pokemonRoot.getChildren().add(pokemonBagCloseButton1);
-
-                    pokemonRoot.getChildren().clear();
+                    pokeBagRoot.getChildren().clear();
                     // Re-add the exit button after clearing the root container
 
-                    pokemonRoot.getChildren().add(pokemonBagCloseButton1);
+                    pokeBagRoot.getChildren().add(pokemonBagCloseButton1);
 
 
                     int slotx = 50;
@@ -626,20 +678,20 @@ public class testing extends Application {
                         if (pokeBag[i] == null) {
                             Rectangle spriteHolder = new Rectangle(slotx, 300, 64, 64);
                             spriteHolder.setFill(Color.BLACK);
-                            pokemonRoot.getChildren().add(spriteHolder);
+                            pokeBagRoot.getChildren().add(spriteHolder);
                             slotx += 70;
                         } else {
                             switch (pokeBag[i].pokemonName) {
                                 case "Bulbasaur":
                                     Rectangle bulbasaurHolder = new Rectangle(slotx, 300, 64, 64);
                                     bulbasaurHolder.setFill(Color.GREEN);
-                                    pokemonRoot.getChildren().add(bulbasaurHolder);
+                                    pokeBagRoot.getChildren().add(bulbasaurHolder);
                                     slotx += 70;
                                     break;
                                 case "Charmander":
                                     Rectangle charmanderHolder = new Rectangle(slotx, 300, 64, 64);
                                     charmanderHolder.setFill(Color.RED);
-                                    pokemonRoot.getChildren().add(charmanderHolder);
+                                    pokeBagRoot.getChildren().add(charmanderHolder);
                                     slotx += 70;
                                     break;
                                 // add more pokemon cases here
@@ -651,7 +703,7 @@ public class testing extends Application {
                 }
                 if (!pokemonBagOpen) {
                     // Clear the root after the bag is closed
-                    pokemonRoot.getChildren().clear();
+                    pokeBagRoot.getChildren().clear();
                 }
 
 // ******************************************
@@ -686,7 +738,7 @@ public class testing extends Application {
                         int tileValue = villageMap[row][col];
 
                         // Determine the color
-                        if (tileValue != 2 && tileValue != 3) {
+                        if (tileValue != 2 && tileValue != 3 && tileValue != 4 && tileValue != 5) {
                             playerSpeed = 3.0;
 
                             if (tileValue == 0) {
@@ -703,10 +755,16 @@ public class testing extends Application {
                             }
                         }
                         else if (tileValue == 2){ // red
-                            x = x - 64;
+                            x = x - 70;
                         }
-                        else if (tileValue == 3){
+                        else if (tileValue == 3){ // purple
                             x = x + 3;
+                        }
+                        else if (tileValue == 4){ // aquamarine
+                            y = y - 70;
+                        }
+                        else if (tileValue == 5){ // lightblue
+                            y = y + 3;
                         }
 
                     }
