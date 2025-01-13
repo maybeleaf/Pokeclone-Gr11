@@ -13,11 +13,16 @@ public class PokemonTestFile {
         PokemonClass[] pokeBox = new PokemonClass[10];
         // Create an array to store all possible pokemon and their base stats in the beginning,
         // and if they are caught, extract the stats from the array
-        PokemonClass[] pokemonList = new PokemonClass[2];
+        PokemonClass[] pokemonList = new PokemonClass[6];
 
         // Initialize Bulbasaur and Charmander
         pokemonList[0] = new BulbasaurTest("Bulbasaur", 100, 2, 10);
-        pokemonList[1] = new CharmanderTest("Charmander", 130, 1, 10);
+        pokemonList[1] = new CharmanderTest("Charmander", 100, 1, 10);
+        pokemonList[2] = new SquirtleTest("Squirtle", 100, 1, 10);
+
+        pokemonList[3] = new IvysaurTest("Ivysaur", 150, 5, 10);
+        pokemonList[4] = new CharmeleonTest("Charmeleon", 150, 5, 10);
+        pokemonList[5] = new CharmeleonTest("Wartortle", 150, 5, 10);
 
         // Storing Bulbasaur in the first slot
         pokeBag[0] = pokemonList[0]; // original
@@ -216,87 +221,6 @@ public class PokemonTestFile {
                         break;
                     }
 
-                case 3: // catching
-                    // add rng for catching using a t/f
-                    // catching phase
-                    // include catching probability
-                    // add to bag
-                    // open bag and box option
-                    System.out.println("Would you like to search for pokemon?");
-                    search = scan.nextLine();
-                    if (search.equals("yes"))
-                    {
-                        int pokemonEncounterChance = rand.nextInt(100);
-                        {
-                            switch (pokemonEncounterChance)
-                            {
-                                case 1: // make this an if statement (<45 example)
-                                case 2:
-                                case 3:
-                                case 4:
-                                case 5:
-                                case 6:
-                                case 7:
-                                case 8:
-                                case 9:
-                                case 10: // bulbasaur encounter
-                                    System.out.println("A wild Bulbasaur appeared! Pokemon HP: " + pokemonList[0].pokemonHealth);
-                                    System.out.println("Would you like to catch it?");
-                                    catchChoice = scan.nextLine();
-                                    if (catchChoice.equals("yes"))
-                                    {
-                                        if (rand.nextInt(100) < 75)
-                                        {
-                                            System.out.println("You caught the Bulbasaur!");
-                                            PokemonClass.catchPokemon(pokeBox, pokeBag, pokemonList, 0);
-                                            break;
-                                        }
-                                        else
-                                        {
-                                            System.out.println("You did not catch it.");
-                                            break;
-                                        }
-                                    }
-
-                                case 11:
-                                case 12:
-                                case 13:
-                                case 14:
-                                case 15:
-                                case 16:
-                                case 17:
-                                case 18:
-                                case 19:
-                                case 20: // charmander encounter
-                                    System.out.println("A wild Charmander appeared! Pokemon HP: " + pokemonList[1].pokemonHealth);
-                                    System.out.println("Would you like to catch it?");
-                                    catchChoice = scan.nextLine();
-                                    if (catchChoice.equals("yes"))
-                                    {
-                                        if (rand.nextInt(100) < 75)
-                                        {
-                                            System.out.println("You caught the Charmander!");
-                                            PokemonClass.catchPokemon(pokeBox, pokeBag, pokemonList, 1);
-                                            break;
-                                        }
-                                        else
-                                        {
-                                            System.out.println("You did not catch it.");
-                                            break;
-                                        }
-                                    }
-                                default:
-                                    System.out.println("You did not find anything.");
-                                    break;
-
-                            }
-                        }
-                    }
-
-                case 4:
-                    System.out.println("goodbye");
-                    gameRunning = false;
-
             }
         }
 
@@ -330,7 +254,6 @@ class PokemonClass {
 
     public void levelUp() {
         this.pokemonEXP = 0;
-        this.pokemonMaxEXP += 20;
         this.pokemonLevel++;
         System.out.println(pokemonName + " Leveled up!");
     }
@@ -346,9 +269,20 @@ class PokemonClass {
             case "Charmander":
                 copy = new CharmanderTest(this.pokemonName, this.pokemonHealth, this.pokemonLevel, this.pokemonEXP);
                 break;
+            case "Squirtle":
+                copy = new SquirtleTest(this.pokemonName, this.pokemonHealth, this.pokemonLevel, this.pokemonEXP);
+                break;
+            case "Ivysaur":
+                copy = new IvysaurTest(this.pokemonName, this.pokemonHealth, this.pokemonLevel, this.pokemonEXP);
+                break;
+            case "Charmeleon":
+                copy = new CharmeleonTest(this.pokemonName, this.pokemonHealth, this.pokemonLevel, this.pokemonEXP);
+                break;
+            case "Wartortle":
+                copy = new WartortleTest(this.pokemonName, this.pokemonHealth, this.pokemonLevel, this.pokemonEXP);
+                break;
             // add all other pokemon here
             default:
-
                 throw new IllegalArgumentException("Unknown pokemon type: " + this.pokemonName);
         }
 
@@ -476,10 +410,32 @@ class BulbasaurTest extends PokemonClass {
     BulbasaurTest(String pokemonName, int pokemonHealth, int pokemonLevel, int pokemonEXP) {
         super(pokemonName, pokemonHealth, pokemonLevel, pokemonEXP);
     }
+
 }
 
 class CharmanderTest extends PokemonClass {
     CharmanderTest(String pokemonName, int pokemonHealth, int pokemonLevel, int pokemonEXP) {
+        super(pokemonName, pokemonHealth, pokemonLevel, pokemonEXP);
+    }
+}
+
+class SquirtleTest extends PokemonClass {
+    SquirtleTest(String pokemonName, int pokemonHealth, int pokemonLevel, int pokemonEXP) {
+        super(pokemonName, pokemonHealth, pokemonLevel, pokemonEXP);
+    }
+}
+class IvysaurTest extends PokemonClass {
+    IvysaurTest(String pokemonName, int pokemonHealth, int pokemonLevel, int pokemonEXP) {
+        super(pokemonName, pokemonHealth, pokemonLevel, pokemonEXP);
+    }
+}
+class CharmeleonTest extends PokemonClass {
+    CharmeleonTest(String pokemonName, int pokemonHealth, int pokemonLevel, int pokemonEXP) {
+        super(pokemonName, pokemonHealth, pokemonLevel, pokemonEXP);
+    }
+}
+class WartortleTest extends PokemonClass {
+    WartortleTest(String pokemonName, int pokemonHealth, int pokemonLevel, int pokemonEXP) {
         super(pokemonName, pokemonHealth, pokemonLevel, pokemonEXP);
     }
 }
