@@ -99,25 +99,72 @@ public class Pokemoney extends Application
         PokemonClass[] pokeBag = new PokemonClass[6];  // max 6 pokemon
         PokemonClass[] pokeBox = new PokemonClass[24]; // max 10 pokemon in bag.
 
-        PokemonClass[] pokemonList = new PokemonClass[6];
+        PokemonClass[] pokemonList = new PokemonClass[13];
 
         // This is a list to set up all pokemon and their beginner stats
         pokemonList[0] = new BulbasaurTest("Bulbasaur", 100, 1, 10);
+
+        //Bulbasaur sprite
+        Image bulbasaurIMG = new Image("images/bulbasaur.png");
+
+
         pokemonList[1] = new CharmanderTest("Charmander", 100, 1, 10);
+        //charmander sprite
+        Image charmanderIMG = new Image("images/charmander.png");
+
         pokemonList[2] = new SquirtleTest("Squirtle", 100, 1, 10);
+        // squirtle sprite
+        Image squirtleIMG = new Image("images/squirtle.png");
 
-        pokemonList[3] = new IvysaurTest("Ivysaur", 150, 5, 10);
-        pokemonList[4] = new CharmeleonTest("Charmeleon", 150, 5, 10);
-        pokemonList[5] = new WartortleTest("Wartortle", 150, 5, 10);
+        pokemonList[3] = new IvysaurTest("Ivysaur", 150, 8, 10);
+        // ivysaur sprite
+        Image ivysaurIMG = new Image("images/ivysaur.png");
 
-        // Storing Bulbasaur in the first slot bag
-        pokeBag[0] = pokemonList[0]; // original
-        pokeBag[1] = pokemonList[1]; // duplicate
-        pokeBag[2] = pokemonList[2]; // charmander
+        pokemonList[4] = new CharmeleonTest("Charmeleon", 150, 8, 10);
+        // charmeleon sprite
+        Image charmeleonIMG = new Image("images/charmeleon.png");
+
+        pokemonList[5] = new WartortleTest("Wartortle", 150, 8, 10);
+        // wartortle sprite
+        Image wartortleIMG = new Image("images/wartortle.png");
+
+        pokemonList[6] = new VenasaurTest("Venasaur", 200, 16, 10);
+        // venasaur sprite
+        Image venasaurIMG = new Image("images/venasaur.png");
+
+        pokemonList[7] = new CharizardTest("Charizard", 200, 16, 10);
+        // charizard sprite
+        Image charizardIMG = new Image("images/charizard.png");
+
+        pokemonList[8] = new BlastoiseTest("Blastoise", 200, 16, 10);
+        // blastoise sprite
+        Image blastoiseIMG = new Image("images/blastoise.png");
+
+        pokemonList[9] = new PikachuTest("Pikachu", 200, 16, 10);
+        Image pikachuIMG = new Image("images/pikachu.png");
+
+        pokemonList[10] = new EeveeTest("Eevee", 200, 16, 10);
+        Image eeveeIMG = new Image("images/eevee.png");
+
+        pokemonList[11] = new SnorlaxTest("Snorlax", 200, 16, 10);
+        Image snorlaxIMG = new Image("images/snorlax.png");
+
+        pokemonList[12] = new KenCarsonTest("Ken Carson", 200, 999, 10);
+        Image kencarsonIMG = new Image("images/ken.png");
+
+
+        // bag test
+        pokeBag[0] = pokemonList[12];
+        pokeBag[1] = pokemonList[7];
+        pokeBag[2] = pokemonList[8];
+        pokeBag[3] = pokemonList[3];
+        pokeBag[4] = pokemonList[4];
+        pokeBag[5] = pokemonList[5];
 
         // Storing Charmander in the first slot box
         pokeBox[0] = pokemonList[1]; // original
-        pokeBox[1] = pokemonList[1]; // duplicate
+        pokeBox[1] = pokemonList[5];
+        pokeBox[2] = pokemonList[1];// duplicate
 
         // duplicating pokemon if there are multiple // must run game from beyond here -- might have to add in the catching section
         for (int x = 0; x < pokeBag.length; x++) {
@@ -784,7 +831,7 @@ public class Pokemoney extends Application
                                     pokemonNameHolder = "charmeleon";
                                 }
                                 // Wartortle
-                                else if (pokemonEncounterChance > 990 && !battlePhase)
+                                else if (pokemonEncounterChance == 7 && !battlePhase)
                                 {
                                     // placeholder
                                     Rectangle wartortleHolder = new Rectangle(battle_opposingSideX, battle_opposingSideY, 100, 150);
@@ -798,6 +845,100 @@ public class Pokemoney extends Application
                                     System.out.println("battlephase active: wartortle");
                                     playerSpeed = 0;
                                     pokemonNameHolder = "wartortle";
+                                }
+
+                                // venasaur
+                                else if (pokemonEncounterChance == 8 && !battlePhase)
+                                {
+                                    // placeholder
+
+                                    battlePhase = true;
+                                    wasInVillage = "route1";
+                                    previousX = x;
+                                    previousY = y;
+                                    System.out.println("battlephase active: venasaur");
+                                    playerSpeed = 0;
+                                    pokemonNameHolder = "venasaur";
+                                }
+                                // charizard
+                                else if (pokemonEncounterChance == 9 && !battlePhase)
+                                {
+                                    // placeholder
+
+                                    battlePhase = true;
+                                    wasInVillage = "route1";
+                                    previousX = x;
+                                    previousY = y;
+                                    System.out.println("battlephase active: charizard");
+                                    playerSpeed = 0;
+                                    pokemonNameHolder = "charizard";
+                                }
+                                // blastoise
+                                else if (pokemonEncounterChance == 10 && !battlePhase)
+                                {
+                                    // placeholder
+
+                                    battlePhase = true;
+                                    wasInVillage = "route1";
+                                    previousX = x;
+                                    previousY = y;
+                                    System.out.println("battlephase active: blastoise");
+                                    playerSpeed = 0;
+                                    pokemonNameHolder = "blastoise";
+                                }
+
+                                //pikachu
+                                else if (pokemonEncounterChance == 11 && !battlePhase)
+                                {
+                                    // placeholder
+
+                                    battlePhase = true;
+                                    wasInVillage = "route1";
+                                    previousX = x;
+                                    previousY = y;
+                                    System.out.println("battlephase active: pikachu");
+                                    playerSpeed = 0;
+                                    pokemonNameHolder = "pikachu";
+                                }
+
+                                //eevee
+                                else if (pokemonEncounterChance == 12 && !battlePhase)
+                                {
+                                    // placeholder
+
+                                    battlePhase = true;
+                                    wasInVillage = "route1";
+                                    previousX = x;
+                                    previousY = y;
+                                    System.out.println("battlephase active: eevee");
+                                    playerSpeed = 0;
+                                    pokemonNameHolder = "eevee";
+                                }
+                                //snorlax
+                                else if (pokemonEncounterChance == 13 && !battlePhase)
+                                {
+                                    // placeholder
+
+                                    battlePhase = true;
+                                    wasInVillage = "route1";
+                                    previousX = x;
+                                    previousY = y;
+                                    System.out.println("battlephase active: snorlax");
+                                    playerSpeed = 0;
+                                    pokemonNameHolder = "snorlax";
+                                }
+                                //ken
+                                else if (pokemonEncounterChance == 14 && !battlePhase)
+                                {
+                                    // placeholder
+
+                                    battlePhase = true;
+                                    wasInVillage = "route1";
+                                    previousX = x;
+                                    previousY = y;
+                                    System.out.println("battlephase active: ken carson");
+                                    playerSpeed = 0;
+                                    pokemonNameHolder = "kencarson";
                                 }
 
                                 // add more pokemon below here
@@ -852,6 +993,7 @@ public class Pokemoney extends Application
 
                 if (pokemonBagOpen || swappingBagSlots)
                 {
+                    playerSpeed = 0;
                     battlePhase = false;
                     pokemonEncounterChance = 0;
 
@@ -863,6 +1005,71 @@ public class Pokemoney extends Application
                     if (bagNeedsUpdate)
                     {
                         int sloty = 50;
+
+                        //Bulbasaur bag sprite
+                        ImageView bulbasaurBagHolder = new ImageView(bulbasaurIMG);
+                        bulbasaurBagHolder.setFitWidth(64);  // Set width to 200px
+                        bulbasaurBagHolder.setFitHeight(64);
+
+                        //charmander bag sprite
+                        ImageView charmanderBagHolder = new ImageView(charmanderIMG);
+                        charmanderBagHolder.setFitWidth(64);  // Set width to 200px
+                        charmanderBagHolder.setFitHeight(64);
+
+                        //squirtle bag sprite
+                        ImageView squirtleBagHolder = new ImageView(squirtleIMG);
+                        squirtleBagHolder.setFitWidth(64);  // Set width to 200px
+                        squirtleBagHolder.setFitHeight(64);
+
+                        //ivysaur bag sprite
+                        ImageView ivysaurBagHolder = new ImageView(ivysaurIMG);
+                        ivysaurBagHolder.setFitWidth(64);  // Set width to 200px
+                        ivysaurBagHolder.setFitHeight(64);
+
+                        //charmeleon bag sprite
+                        ImageView charmeleonBagHolder = new ImageView(charmeleonIMG);
+                        charmeleonBagHolder.setFitWidth(64);  // Set width to 200px
+                        charmeleonBagHolder.setFitHeight(64);
+
+                        //wartortle bag sprite
+                        ImageView wartortleBagHolder = new ImageView(wartortleIMG);
+                        wartortleBagHolder.setFitWidth(64);  // Set width to 200px
+                        wartortleBagHolder.setFitHeight(64);
+
+                        //venasaur bag sprite
+                        ImageView venasaurBagHolder = new ImageView(venasaurIMG);
+                        venasaurBagHolder.setFitWidth(64);  // Set width to 200px
+                        venasaurBagHolder.setFitHeight(64);
+
+                        //charizard bag sprite
+                        ImageView charizardBagHolder = new ImageView(charizardIMG);
+                        charizardBagHolder.setFitWidth(64);  // Set width to 200px
+                        charizardBagHolder.setFitHeight(64);
+
+                        //venasaur bag sprite
+                        ImageView blastoiseBagHolder = new ImageView(blastoiseIMG);
+                        blastoiseBagHolder.setFitWidth(64);  // Set width to 200px
+                        blastoiseBagHolder.setFitHeight(64);
+
+                        //pikachu bag sprite
+                        ImageView pikachuBagHolder = new ImageView(pikachuIMG);
+                        pikachuBagHolder.setFitWidth(64);  // Set width to 200px
+                        pikachuBagHolder.setFitHeight(64);
+
+                        //eevee bag sprite
+                        ImageView eeveeBagHolder = new ImageView(eeveeIMG);
+                        eeveeBagHolder.setFitWidth(64);  // Set width to 200px
+                        eeveeBagHolder.setFitHeight(64);
+
+                        //snorlax bag sprite
+                        ImageView snorlaxBagHolder = new ImageView(snorlaxIMG);
+                        snorlaxBagHolder.setFitWidth(64);  // Set width to 200px
+                        snorlaxBagHolder.setFitHeight(64);
+
+                        //kencarson bag sprite
+                        ImageView kencarsonBagHolder = new ImageView(kencarsonIMG);
+                        kencarsonBagHolder.setFitWidth(64);  // Set width to 200px
+                        kencarsonBagHolder.setFitHeight(64);
 
 
                         for (int i = 0; i < pokeBag.length; i++) {
@@ -906,43 +1113,103 @@ public class Pokemoney extends Application
                                 pokemonTextStats.setY(sloty + 30);
                                 pokeBagRoot.getChildren().add(pokemonTextStats);
 
-
-                                Rectangle pokemonSprite = new Rectangle(70, sloty + 10, 32, 32);
+//                                Rectangle pokemonSprite = new Rectangle(70, sloty + 10, 32, 32);
                                 switch (pokeBag[i].pokemonName) {
                                     case "Bulbasaur":
-                                        pokemonSprite.setFill(Color.GREEN);
+                                        bulbasaurBagHolder.setX(50);
+                                        bulbasaurBagHolder.setY(sloty - 8);
+                                        pokeBagRoot.getChildren().add(bulbasaurBagHolder);
 
                                         break;
                                     case "Charmander":
-                                        pokemonSprite.setFill(Color.RED);
+                                        charmanderBagHolder.setX(50);
+                                        charmanderBagHolder.setY(sloty - 8);
+                                        pokeBagRoot.getChildren().add(charmanderBagHolder);
 
                                         break;
                                     case "Squirtle":
-                                        pokemonSprite.setFill(Color.BLUE);
+                                        squirtleBagHolder.setX(50);
+                                        squirtleBagHolder.setY(sloty - 8);
+                                        pokeBagRoot.getChildren().add(squirtleBagHolder);
 
                                         break;
 
                                     case "Ivysaur":
-                                        pokemonSprite.setFill(Color.DARKGREEN);
+                                        ivysaurBagHolder.setX(50);
+                                        ivysaurBagHolder.setY(sloty - 8);
+                                        pokeBagRoot.getChildren().add(ivysaurBagHolder);
 
                                         break;
 
                                     case "Charmeleon":
-                                        pokemonSprite.setFill(Color.ORANGE);
+                                        charmeleonBagHolder.setX(50);
+                                        charmeleonBagHolder.setY(sloty - 8);
+                                        pokeBagRoot.getChildren().add(charmeleonBagHolder);
                                         break;
 
                                     case "Wartortle":
-                                        pokemonSprite.setFill(Color.DEEPSKYBLUE);
+                                        wartortleBagHolder.setX(50);
+                                        wartortleBagHolder.setY(sloty - 8);
+                                        pokeBagRoot.getChildren().add(wartortleBagHolder);
+
+                                        break;
+
+                                    case "Venasaur":
+                                        venasaurBagHolder.setX(50);
+                                        venasaurBagHolder.setY(sloty - 8);
+                                        pokeBagRoot.getChildren().add(venasaurBagHolder);
+
+                                        break;
+
+                                    case "Charizard":
+                                        charizardBagHolder.setX(50);
+                                        charizardBagHolder.setY(sloty - 8);
+                                        pokeBagRoot.getChildren().add(charizardBagHolder);
+
+                                        break;
+
+                                    case "Blastoise":
+                                        blastoiseBagHolder.setX(50);
+                                        blastoiseBagHolder.setY(sloty - 8);
+                                        pokeBagRoot.getChildren().add(blastoiseBagHolder);
+
+                                        break;
+
+                                    case "Pikachu":
+                                        pikachuBagHolder.setX(50);
+                                        pikachuBagHolder.setY(sloty - 8);
+                                        pokeBagRoot.getChildren().add(pikachuBagHolder);
+
+                                        break;
+
+                                    case "Eevee":
+                                        eeveeBagHolder.setX(50);
+                                        eeveeBagHolder.setY(sloty - 8);
+                                        pokeBagRoot.getChildren().add(eeveeBagHolder);
+
+                                        break;
+
+                                    case "Snorlax":
+                                        snorlaxBagHolder.setX(50);
+                                        snorlaxBagHolder.setY(sloty - 8);
+                                        pokeBagRoot.getChildren().add(snorlaxBagHolder);
+
+                                        break;
+
+                                    case "Ken Carson":
+                                        kencarsonBagHolder.setX(50);
+                                        kencarsonBagHolder.setY(sloty - 8);
+                                        pokeBagRoot.getChildren().add(kencarsonBagHolder);
 
                                         break;
                                     // add more pokemon here
 
 
                                     default:
-                                        pokemonSprite.setFill(Color.GRAY);  // default color for unknown Pokemon
+//                                        pokemonSprite.setFill(Color.GRAY);  // default color for unknown Pokemon
                                         break;
                                 }
-                                pokeBagRoot.getChildren().add(pokemonSprite);
+//                                pokeBagRoot.getChildren().add(pokemonSprite);
 
                                 sloty += 70;
                             }
@@ -968,9 +1235,11 @@ public class Pokemoney extends Application
                     if (!primaryStage.getScene().equals(pokemonBoxScene)) {
                         primaryStage.setScene(pokemonBoxScene);
                     }
+
                     boxNeedsUpdate = true;
                     if (boxNeedsUpdate)
                     {
+
                         int maxSlotHeight = 600; // Maximum height for a column before wrapping
                         int columnWidth = 150;   // Width of each column
 
@@ -978,6 +1247,8 @@ public class Pokemoney extends Application
                         int slotxBox = 200;
 
                         int sloty = 130;
+
+
 
 
                         for (int i = 0; i < pokeBox.length; i++) {
@@ -999,9 +1270,6 @@ public class Pokemoney extends Application
                             }
                             else
                             {
-                                Rectangle backgroundHolderBox = new Rectangle(slotxBox, slotyBox, 500, 50);
-                                backgroundHolderBox.setFill(Color.WHITE);
-                                pokeBoxRoot.getChildren().add(backgroundHolderBox);
 
                                 PokemonClass copiedPokemon = pokeBox[i].deepCopy();
                                 Text pokemonTextStatsBox = new Text(pokeBox[i].pokemonName +
@@ -1014,32 +1282,173 @@ public class Pokemoney extends Application
                                 pokeBoxRoot.getChildren().add(pokemonTextStatsBox);
 
 
-                                Rectangle pokemonSpriteBox = new Rectangle(slotxBox + 20, slotyBox + 10, 32, 32);
                                 switch (pokeBox[i].pokemonName) {
                                     case "Bulbasaur":
-                                        pokemonSpriteBox.setFill(Color.GREEN);
+                                        //Bulbasaur bag sprite
+                                        ImageView bulbasaurBoxHolder = new ImageView(bulbasaurIMG);
+                                        bulbasaurBoxHolder.setFitWidth(64);  // Set width to 200px
+                                        bulbasaurBoxHolder.setFitHeight(64);
+
+                                        bulbasaurBoxHolder.setX(slotxBox);
+                                        bulbasaurBoxHolder.setY(slotyBox - 8);
+                                        pokeBoxRoot.getChildren().add(bulbasaurBoxHolder);
+
                                         break;
+
                                     case "Charmander":
-                                        pokemonSpriteBox.setFill(Color.RED);
+                                        //charmander bag sprite
+                                        ImageView charmanderBoxHolder = new ImageView(charmanderIMG);
+                                        charmanderBoxHolder.setFitWidth(64);  // Set width to 200px
+                                        charmanderBoxHolder.setFitHeight(64);
+
+                                        charmanderBoxHolder.setX(slotxBox);
+                                        charmanderBoxHolder.setY(slotyBox - 8);
+                                        pokeBoxRoot.getChildren().add(charmanderBoxHolder);
+
                                         break;
+
                                     case "Squirtle":
-                                        pokemonSpriteBox.setFill(Color.BLUE);
+                                        //squirtle bag sprite
+                                        ImageView squirtleBoxHolder = new ImageView(squirtleIMG);
+                                        squirtleBoxHolder.setFitWidth(64);  // Set width to 200px
+                                        squirtleBoxHolder.setFitHeight(64);
+
+
+                                        squirtleBoxHolder.setX(slotxBox);
+                                        squirtleBoxHolder.setY(slotyBox - 8);
+                                        pokeBoxRoot.getChildren().add(squirtleBoxHolder);
+
                                         break;
+
                                     case "Ivysaur":
-                                        pokemonSpriteBox.setFill(Color.DARKGREEN);
+                                        //ivysaur bag sprite
+                                        ImageView ivysaurBoxHolder = new ImageView(ivysaurIMG);
+                                        ivysaurBoxHolder.setFitWidth(64);  // Set width to 200px
+                                        ivysaurBoxHolder.setFitHeight(64);
+
+                                        ivysaurBoxHolder.setX(slotxBox);
+                                        ivysaurBoxHolder.setY(slotyBox - 8);
+                                        pokeBoxRoot.getChildren().add(ivysaurBoxHolder);
+
+
                                         break;
+
                                     case "Charmeleon":
-                                        pokemonSpriteBox.setFill(Color.ORANGE);
+                                        //charmeleon bag sprite
+                                        ImageView charmeleonBoxHolder = new ImageView(charmeleonIMG);
+                                        charmeleonBoxHolder.setFitWidth(64);  // Set width to 200px
+                                        charmeleonBoxHolder.setFitHeight(64);
+
+                                        charmeleonBoxHolder.setX(slotxBox);
+                                        charmeleonBoxHolder.setY(slotyBox - 8);
+                                        pokeBoxRoot.getChildren().add(charmeleonBoxHolder);
                                         break;
+
                                     case "Wartortle":
-                                        pokemonSpriteBox.setFill(Color.DEEPSKYBLUE);
+                                        //wartortle bag sprite
+                                        ImageView wartortleBoxHolder = new ImageView(wartortleIMG);
+                                        wartortleBoxHolder.setFitWidth(64);  // Set width to 200px
+                                        wartortleBoxHolder.setFitHeight(64);
+
+                                        wartortleBoxHolder.setX(slotxBox);
+                                        wartortleBoxHolder.setY(slotyBox - 8);
+                                        pokeBoxRoot.getChildren().add(wartortleBoxHolder);
+
+                                        break;
+
+                                    case "Venasaur":
+                                        //venasaur bag sprite
+                                        ImageView venasaurBoxHolder = new ImageView(venasaurIMG);
+                                        venasaurBoxHolder.setFitWidth(64);  // Set width to 200px
+                                        venasaurBoxHolder.setFitHeight(64);
+
+
+                                        venasaurBoxHolder.setX(slotxBox);
+                                        venasaurBoxHolder.setY(slotyBox - 8);
+                                        pokeBoxRoot.getChildren().add(venasaurBoxHolder);
+
+                                        break;
+
+                                    case "Charizard":
+                                        //charizard bag sprite
+                                        ImageView charizardBoxHolder = new ImageView(charizardIMG);
+                                        charizardBoxHolder.setFitWidth(64);  // Set width to 200px
+                                        charizardBoxHolder.setFitHeight(64);
+
+
+                                        charizardBoxHolder.setX(slotxBox);
+                                        charizardBoxHolder.setY(slotyBox - 8);
+                                        pokeBoxRoot.getChildren().add(charizardBoxHolder);
+
+                                        break;
+
+                                    case "Blastoise":
+                                        //venasaur bag sprite
+                                        ImageView blastoiseBoxHolder = new ImageView(blastoiseIMG);
+                                        blastoiseBoxHolder.setFitWidth(64);  // Set width to 200px
+                                        blastoiseBoxHolder.setFitHeight(64);
+
+                                        blastoiseBoxHolder.setX(slotxBox);
+                                        blastoiseBoxHolder.setY(slotyBox - 8);
+                                        pokeBoxRoot.getChildren().add(blastoiseBoxHolder);
+
+
+                                        break;
+
+                                    case "Pikachu":
+
+                                        //pikachu bag sprite
+                                        ImageView pikachuBoxHolder = new ImageView(pikachuIMG);
+                                        pikachuBoxHolder.setFitWidth(64);  // Set width to 200px
+                                        pikachuBoxHolder.setFitHeight(64);
+
+                                        pikachuBoxHolder.setX(slotxBox);
+                                        pikachuBoxHolder.setY(slotyBox - 8);
+                                        pokeBoxRoot.getChildren().add(pikachuBoxHolder);
+
+                                        break;
+
+                                    case "Eevee":
+
+                                        //eevee bag sprite
+                                        ImageView eeveeBoxHolder = new ImageView(eeveeIMG);
+                                        eeveeBoxHolder.setFitWidth(64);  // Set width to 200px
+                                        eeveeBoxHolder.setFitHeight(64);
+
+                                        eeveeBoxHolder.setX(slotxBox);
+                                        eeveeBoxHolder.setY(slotyBox - 8);
+                                        pokeBoxRoot.getChildren().add(eeveeBoxHolder);
+
+                                        break;
+
+                                    case "Snorlax":
+                                        //snorlax bag sprite
+                                        ImageView snorlaxBoxHolder = new ImageView(snorlaxIMG);
+                                        snorlaxBoxHolder.setFitWidth(64);  // Set width to 200px
+                                        snorlaxBoxHolder.setFitHeight(64);
+
+
+                                        snorlaxBoxHolder.setX(slotxBox);
+                                        snorlaxBoxHolder.setY(slotyBox - 8);
+                                        pokeBoxRoot.getChildren().add(snorlaxBoxHolder);
+                                        break;
+
+                                    case "Ken Carson":
+                                        //kencarson bag sprite
+                                        ImageView kencarsonBoxHolder = new ImageView(kencarsonIMG);
+                                        kencarsonBoxHolder.setFitWidth(64);  // Set width to 200px
+                                        kencarsonBoxHolder.setFitHeight(64);
+
+                                        kencarsonBoxHolder.setX(50);
+                                        kencarsonBoxHolder.setY(slotyBox - 8);
+                                        pokeBoxRoot.getChildren().add(kencarsonBoxHolder);
+
                                         break;
                                     // Add more Pokémon cases here
                                     default:
-                                        pokemonSpriteBox.setFill(Color.GRAY); // Default color for unknown Pokémon
                                         break;
                                 }
-                                pokeBoxRoot.getChildren().add(pokemonSpriteBox);
+
                             }
 
                             // Update vertical position for the next slot
@@ -1118,6 +1527,42 @@ public class Pokemoney extends Application
                                         break;
 
                                     case "Wartortle":
+                                        pokemonSprite.setFill(Color.DEEPSKYBLUE);
+
+                                        break;
+
+                                    case "Venasaur":
+                                        pokemonSprite.setFill(Color.DEEPSKYBLUE);
+
+                                        break;
+
+                                    case "Charizard":
+                                        pokemonSprite.setFill(Color.DEEPSKYBLUE);
+
+                                        break;
+
+
+                                    case "Blastoise":
+                                        pokemonSprite.setFill(Color.DEEPSKYBLUE);
+
+                                        break;
+
+                                    case "Pikachu":
+                                        pokemonSprite.setFill(Color.DEEPSKYBLUE);
+
+                                        break;
+
+                                    case "Eevee":
+                                        pokemonSprite.setFill(Color.DEEPSKYBLUE);
+
+                                        break;
+
+                                    case "Snorlax":
+                                        pokemonSprite.setFill(Color.DEEPSKYBLUE);
+
+                                        break;
+
+                                    case "Ken Carson":
                                         pokemonSprite.setFill(Color.DEEPSKYBLUE);
 
                                         break;
@@ -1356,6 +1801,221 @@ public class Pokemoney extends Application
                                     }
                                     break;
                                 }
+                            case "venasaur":
+                                if (rand.nextInt(100) < 75) {  // 50% chance of success
+
+                                    PokemonClass.catchPokemon(pokeBox, pokeBag, pokemonList, 6);
+                                    // Prevent further input during waiting time
+                                    catchOption = false;
+                                    waitingTimer = 1;  // Initialize it to 1 so it starts counting
+                                    // Show the message only after a delay (we will do that in the waitingTimer check)
+                                    break;
+                                } else {
+
+                                    catchOption = false;
+                                    battlePhase = false;
+                                    playerSpeed = 3.0;  // Restore the player's movement speed
+
+                                    // Reset waitingTimer if the catch failed
+                                    waitingTimer = 0;
+
+                                    // Return to the previous location
+                                    if (wasInVillage.equals("village")) {
+                                        primaryStage.setScene(village);
+                                        x = previousX;
+                                        y = previousY;
+                                    } else if (wasInVillage.equals("route1")) {
+                                        primaryStage.setScene(route1);
+                                        x = previousX;
+                                        y = previousY;
+                                    }
+                                    break;
+                                }
+
+                            case "charizard":
+                                if (rand.nextInt(100) < 75) {  // 50% chance of success
+
+                                    PokemonClass.catchPokemon(pokeBox, pokeBag, pokemonList, 7);
+                                    // Prevent further input during waiting time
+                                    catchOption = false;
+                                    waitingTimer = 1;  // Initialize it to 1 so it starts counting
+                                    // Show the message only after a delay (we will do that in the waitingTimer check)
+                                    break;
+                                } else {
+
+                                    catchOption = false;
+                                    battlePhase = false;
+                                    playerSpeed = 3.0;  // Restore the player's movement speed
+
+                                    // Reset waitingTimer if the catch failed
+                                    waitingTimer = 0;
+
+                                    // Return to the previous location
+                                    if (wasInVillage.equals("village")) {
+                                        primaryStage.setScene(village);
+                                        x = previousX;
+                                        y = previousY;
+                                    } else if (wasInVillage.equals("route1")) {
+                                        primaryStage.setScene(route1);
+                                        x = previousX;
+                                        y = previousY;
+                                    }
+                                    break;
+                                }
+
+                            case "blastoise":
+                                if (rand.nextInt(100) < 75) {  // 50% chance of success
+
+                                    PokemonClass.catchPokemon(pokeBox, pokeBag, pokemonList, 8);
+                                    // Prevent further input during waiting time
+                                    catchOption = false;
+                                    waitingTimer = 1;  // Initialize it to 1 so it starts counting
+                                    // Show the message only after a delay (we will do that in the waitingTimer check)
+                                    break;
+                                } else {
+
+                                    catchOption = false;
+                                    battlePhase = false;
+                                    playerSpeed = 3.0;  // Restore the player's movement speed
+
+                                    // Reset waitingTimer if the catch failed
+                                    waitingTimer = 0;
+
+                                    // Return to the previous location
+                                    if (wasInVillage.equals("village")) {
+                                        primaryStage.setScene(village);
+                                        x = previousX;
+                                        y = previousY;
+                                    } else if (wasInVillage.equals("route1")) {
+                                        primaryStage.setScene(route1);
+                                        x = previousX;
+                                        y = previousY;
+                                    }
+                                    break;
+                                }
+                            case "pikachu":
+                                if (rand.nextInt(100) < 75) {  // 50% chance of success
+
+                                    PokemonClass.catchPokemon(pokeBox, pokeBag, pokemonList, 9);
+                                    // Prevent further input during waiting time
+                                    catchOption = false;
+                                    waitingTimer = 1;  // Initialize it to 1 so it starts counting
+                                    // Show the message only after a delay (we will do that in the waitingTimer check)
+                                    break;
+                                } else {
+
+                                    catchOption = false;
+                                    battlePhase = false;
+                                    playerSpeed = 3.0;  // Restore the player's movement speed
+
+                                    // Reset waitingTimer if the catch failed
+                                    waitingTimer = 0;
+
+                                    // Return to the previous location
+                                    if (wasInVillage.equals("village")) {
+                                        primaryStage.setScene(village);
+                                        x = previousX;
+                                        y = previousY;
+                                    } else if (wasInVillage.equals("route1")) {
+                                        primaryStage.setScene(route1);
+                                        x = previousX;
+                                        y = previousY;
+                                    }
+                                    break;
+                                }
+
+                            case "eevee":
+                                if (rand.nextInt(100) < 75) {  // 50% chance of success
+
+                                    PokemonClass.catchPokemon(pokeBox, pokeBag, pokemonList, 10);
+                                    // Prevent further input during waiting time
+                                    catchOption = false;
+                                    waitingTimer = 1;  // Initialize it to 1 so it starts counting
+                                    // Show the message only after a delay (we will do that in the waitingTimer check)
+                                    break;
+                                } else {
+
+                                    catchOption = false;
+                                    battlePhase = false;
+                                    playerSpeed = 3.0;  // Restore the player's movement speed
+
+                                    // Reset waitingTimer if the catch failed
+                                    waitingTimer = 0;
+
+                                    // Return to the previous location
+                                    if (wasInVillage.equals("village")) {
+                                        primaryStage.setScene(village);
+                                        x = previousX;
+                                        y = previousY;
+                                    } else if (wasInVillage.equals("route1")) {
+                                        primaryStage.setScene(route1);
+                                        x = previousX;
+                                        y = previousY;
+                                    }
+                                    break;
+                                }
+
+                            case "snorlax":
+                                if (rand.nextInt(100) < 75) {  // 50% chance of success
+
+                                    PokemonClass.catchPokemon(pokeBox, pokeBag, pokemonList, 11);
+                                    // Prevent further input during waiting time
+                                    catchOption = false;
+                                    waitingTimer = 1;  // Initialize it to 1 so it starts counting
+                                    // Show the message only after a delay (we will do that in the waitingTimer check)
+                                    break;
+                                } else {
+
+                                    catchOption = false;
+                                    battlePhase = false;
+                                    playerSpeed = 3.0;  // Restore the player's movement speed
+
+                                    // Reset waitingTimer if the catch failed
+                                    waitingTimer = 0;
+
+                                    // Return to the previous location
+                                    if (wasInVillage.equals("village")) {
+                                        primaryStage.setScene(village);
+                                        x = previousX;
+                                        y = previousY;
+                                    } else if (wasInVillage.equals("route1")) {
+                                        primaryStage.setScene(route1);
+                                        x = previousX;
+                                        y = previousY;
+                                    }
+                                    break;
+                                }
+
+                            case "kencarson":
+                                if (rand.nextInt(100) < 75) {  // 50% chance of success
+
+                                    PokemonClass.catchPokemon(pokeBox, pokeBag, pokemonList, 12);
+                                    // Prevent further input during waiting time
+                                    catchOption = false;
+                                    waitingTimer = 1;  // Initialize it to 1 so it starts counting
+                                    // Show the message only after a delay (we will do that in the waitingTimer check)
+                                    break;
+                                } else {
+
+                                    catchOption = false;
+                                    battlePhase = false;
+                                    playerSpeed = 3.0;  // Restore the player's movement speed
+
+                                    // Reset waitingTimer if the catch failed
+                                    waitingTimer = 0;
+
+                                    // Return to the previous location
+                                    if (wasInVillage.equals("village")) {
+                                        primaryStage.setScene(village);
+                                        x = previousX;
+                                        y = previousY;
+                                    } else if (wasInVillage.equals("route1")) {
+                                        primaryStage.setScene(route1);
+                                        x = previousX;
+                                        y = previousY;
+                                    }
+                                    break;
+                                }
                                 // add more cases here for other pokemon
 
                             default:
@@ -1449,6 +2109,7 @@ public class Pokemoney extends Application
 
             }
         };
+
 
 
 

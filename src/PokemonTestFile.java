@@ -13,16 +13,26 @@ public class PokemonTestFile {
         PokemonClass[] pokeBox = new PokemonClass[10];
         // Create an array to store all possible pokemon and their base stats in the beginning,
         // and if they are caught, extract the stats from the array
-        PokemonClass[] pokemonList = new PokemonClass[6];
+        PokemonClass[] pokemonList = new PokemonClass[13];
 
-        // Initialize Bulbasaur and Charmander
-        pokemonList[0] = new BulbasaurTest("Bulbasaur", 100, 2, 10);
-        pokemonList[1] = new CharmanderTest("Charmander", 100, 1, 10);
-        pokemonList[2] = new SquirtleTest("Squirtle", 100, 1, 10);
-
-        pokemonList[3] = new IvysaurTest("Ivysaur", 150, 5, 10);
-        pokemonList[4] = new CharmeleonTest("Charmeleon", 150, 5, 10);
-        pokemonList[5] = new CharmeleonTest("Wartortle", 150, 5, 10);
+//        // Initialize Bulbasaur and Charmander
+//        pokemonList[0] = new BulbasaurTest("Bulbasaur", 100, 2, 10);
+//        pokemonList[1] = new CharmanderTest("Charmander", 100, 1, 10);
+//        pokemonList[2] = new SquirtleTest("Squirtle", 100, 1, 10);
+//
+//        pokemonList[3] = new IvysaurTest("Ivysaur", 150, 5, 10);
+//        pokemonList[4] = new CharmeleonTest("Charmeleon", 150, 5, 10);
+//        pokemonList[5] = new CharmeleonTest("Wartortle", 150, 5, 10);
+//
+//        pokemonList[6] = new VenasaurTest("Venasaur", 200, 16, 10);
+//        pokemonList[7] = new CharizardTest("Charizard", 200, 16, 10);
+//        pokemonList[8] = new BlastoiseTest("Blastoise", 200, 16, 10);
+//
+//        pokemonList[9] = new PikachuTest("Pikachu", 200, 16, 10);
+//        pokemonList[10] = new EeveeTest("Eevee", 200, 16, 10);
+//        pokemonList[11] = new SnorlaxTest("Snorlax", 200, 16, 10);
+//
+//        pokemonList[12] = new KenCarsonTest("Ken Carson", 200, 16, 10);
 
         // Storing Bulbasaur in the first slot
         pokeBag[0] = pokemonList[0]; // original
@@ -48,181 +58,6 @@ public class PokemonTestFile {
 
 
 
-        String swapChoice = "";
-        String swapOption = "";
-        String search = "";
-        String catchChoice = "";
-        int optionA = 0;
-        int optionB = 0;
-        boolean gameRunning = true;
-        while (gameRunning)
-        {
-            System.out.println("What would you like to do?");
-            System.out.println("1. Open Bag");
-            System.out.println("2. Open Box");
-            System.out.println("3. Catch Pokemon");
-            System.out.println("4. Quit");
-
-            int choice = Integer.parseInt(scan.nextLine());
-
-            switch(choice)
-            {
-                case 1:
-                    // printing out all pokemon in Bag
-                    System.out.println("************************\n");
-                    for(int i = 0; i < pokeBag.length; i++)
-                    {
-                        if (pokeBag[i] == null)
-                        {
-                            break;
-                        }
-                        System.out.println("Slot " + i + " " + pokeBag[i].pokemonName);
-
-                    }
-                    System.out.println("************************\n");
-                    System.out.println("Would you like to swap pokemon?");
-                    swapChoice = scan.nextLine();
-
-                    if (swapChoice.equals("yes"))
-                    {
-                        System.out.println("Would you like to swap within the bag or bag to box?");
-                        swapOption = scan.nextLine();
-                        switch(swapOption)
-                        {
-                            case "bag":
-                                // pokemon swap testing
-                                System.out.println("Which Pokemon would you Like to Swap?");
-                                optionA = Integer.parseInt(scan.nextLine());
-                                System.out.println("Which Pokemon would you Like to Swap? x2");
-                                optionB = Integer.parseInt(scan.nextLine());
-
-                                PokemonClass.swapPokemon(pokeBag, optionA, optionB);
-
-                                for(int i = 0; i < pokeBag.length; i++)
-                                {
-                                    if (pokeBag[i] == null)
-                                    {
-                                        break;
-                                    }
-                                    System.out.println("Slot " + i + " " + pokeBag[i].pokemonName);
-                                }
-                                System.out.println("************************\n");
-
-                                System.out.println("option ended");
-                                break;
-
-                            case "bag to box":
-                                // pokemon swap testing
-                                // printing out all pokemon in Bag
-                                for(int i = 0; i < pokeBox.length; i++)
-                                {
-                                    if (pokeBox[i] == null)
-                                    {
-                                        break;
-                                    }
-                                    System.out.println("Slot " + i + " " + pokeBox[i].pokemonName);
-                                }
-
-                                System.out.println("Which Pokemon would you Like to Swap?");
-                                optionA = Integer.parseInt(scan.nextLine());
-                                System.out.println("Which Pokemon would you Like to Swap? x2");
-                                optionB = Integer.parseInt(scan.nextLine());
-
-                                PokemonClass.swapBagBoxPokemon(pokeBox, pokeBag, optionA, optionB);
-                                System.out.println("Slot " + optionA + ":" + pokeBag[optionA].pokemonName);
-                                System.out.println("Slot " + optionB + ":" + pokeBox[optionB].pokemonName);
-                                break;
-
-                            default:
-                                System.out.println("You did not pick a valid option");
-                                break;
-                        }
-                        break;
-                    }
-                    else
-                    {
-                        System.out.println("You did not swap pokemon");
-                        break;
-                    }
-
-                case 2:
-                    // printing out all pokemon in Box
-                    System.out.println("************************\n");
-                    for(int i = 0; i < pokeBox.length; i++)
-                    {
-                        if (pokeBox[i] == null)
-                        {
-                            break;
-                        }
-                        System.out.println("Slot " + i + " " + pokeBox[i].pokemonName);
-                    }
-                    System.out.println("************************\n");
-                    System.out.println("Would you like to swap pokemon?");
-                    swapChoice = scan.nextLine();
-
-                    if (swapChoice.equals("yes"))
-                    {
-                        System.out.println("Would you like to swap within the box or box to bag?");
-                        swapOption = scan.nextLine();
-                        switch(swapOption)
-                        {
-                            case "box":
-                                // pokemon swap testing
-                                System.out.println("Which Pokemon would you Like to Swap?");
-                                optionA = Integer.parseInt(scan.nextLine());
-                                System.out.println("Which Pokemon would you Like to Swap? x2");
-                                optionB = Integer.parseInt(scan.nextLine());
-
-                                PokemonClass.swapBoxPokemon(pokeBag, optionA, optionB);
-                                for(int i = 0; i < pokeBox.length; i++)
-                                {
-                                    if (pokeBox[i] == null)
-                                    {
-                                        break;
-                                    }
-                                    System.out.println("Slot " + i + " " + pokeBox[i].pokemonName);
-                                }
-                                System.out.println("************************\n");
-
-                                System.out.println("option ended");
-                                break;
-
-                            case "box to bag":
-                                // pokemon swap testing
-                                // printing out all pokemon in box
-                                for(int i = 0; i < pokeBag.length; i++)
-                                {
-                                    if (pokeBag[i] == null)
-                                    {
-                                        break;
-                                    }
-                                    System.out.println("Slot " + i + " " + pokeBag[i].pokemonName);
-                                }
-
-                                System.out.println("Which Pokemon would you Like to Swap?");
-                                optionA = Integer.parseInt(scan.nextLine());
-                                System.out.println("Which Pokemon would you Like to Swap? x2");
-                                optionB = Integer.parseInt(scan.nextLine());
-
-                                PokemonClass.swapBagBoxPokemon(pokeBox, pokeBag, optionA, optionB);
-                                System.out.println("Slot " + optionA + ":" + pokeBag[optionA].pokemonName);
-                                System.out.println("Slot " + optionB + ":" + pokeBox[optionB].pokemonName);
-                                break;
-
-                            default:
-                                System.out.println("You did not pick a valid option");
-                                break;
-                        }
-                        break;
-                    }
-                    else
-                    {
-                        System.out.println("You did not swap pokemon");
-                        break;
-                    }
-
-            }
-        }
 
 
     }
@@ -280,6 +115,28 @@ class PokemonClass {
                 break;
             case "Wartortle":
                 copy = new WartortleTest(this.pokemonName, this.pokemonHealth, this.pokemonLevel, this.pokemonEXP);
+                break;
+            case "Venasaur":
+                copy = new VenasaurTest(this.pokemonName, this.pokemonHealth, this.pokemonLevel, this.pokemonEXP);
+                break;
+            case "Charizard":
+                copy = new CharizardTest(this.pokemonName, this.pokemonHealth, this.pokemonLevel, this.pokemonEXP);
+                break;
+            case "Blastoise":
+                copy = new BlastoiseTest(this.pokemonName, this.pokemonHealth, this.pokemonLevel, this.pokemonEXP);
+                break;
+
+            case "Pikachu":
+                copy = new PikachuTest(this.pokemonName, this.pokemonHealth, this.pokemonLevel, this.pokemonEXP);
+                break;
+            case "Eevee":
+                copy = new EeveeTest(this.pokemonName, this.pokemonHealth, this.pokemonLevel, this.pokemonEXP);
+                break;
+            case "Snorlax":
+                copy = new SnorlaxTest(this.pokemonName, this.pokemonHealth, this.pokemonLevel, this.pokemonEXP);
+                break;
+            case "Ken Carson":
+                copy = new KenCarsonTest(this.pokemonName, this.pokemonHealth, this.pokemonLevel, this.pokemonEXP);
                 break;
             // add all other pokemon here
             default:
@@ -436,6 +293,48 @@ class CharmeleonTest extends PokemonClass {
 }
 class WartortleTest extends PokemonClass {
     WartortleTest(String pokemonName, int pokemonHealth, int pokemonLevel, int pokemonEXP) {
+        super(pokemonName, pokemonHealth, pokemonLevel, pokemonEXP);
+    }
+}
+
+class VenasaurTest extends PokemonClass {
+    VenasaurTest(String pokemonName, int pokemonHealth, int pokemonLevel, int pokemonEXP) {
+        super(pokemonName, pokemonHealth, pokemonLevel, pokemonEXP);
+    }
+}
+
+class CharizardTest extends PokemonClass {
+    CharizardTest(String pokemonName, int pokemonHealth, int pokemonLevel, int pokemonEXP) {
+        super(pokemonName, pokemonHealth, pokemonLevel, pokemonEXP);
+    }
+}
+
+class BlastoiseTest extends PokemonClass {
+    BlastoiseTest(String pokemonName, int pokemonHealth, int pokemonLevel, int pokemonEXP) {
+        super(pokemonName, pokemonHealth, pokemonLevel, pokemonEXP);
+    }
+}
+
+class PikachuTest extends PokemonClass {
+    PikachuTest(String pokemonName, int pokemonHealth, int pokemonLevel, int pokemonEXP) {
+        super(pokemonName, pokemonHealth, pokemonLevel, pokemonEXP);
+    }
+}
+
+class EeveeTest extends PokemonClass {
+    EeveeTest(String pokemonName, int pokemonHealth, int pokemonLevel, int pokemonEXP) {
+        super(pokemonName, pokemonHealth, pokemonLevel, pokemonEXP);
+    }
+}
+
+class SnorlaxTest extends PokemonClass {
+    SnorlaxTest(String pokemonName, int pokemonHealth, int pokemonLevel, int pokemonEXP) {
+        super(pokemonName, pokemonHealth, pokemonLevel, pokemonEXP);
+    }
+}
+
+class KenCarsonTest extends PokemonClass {
+    KenCarsonTest(String pokemonName, int pokemonHealth, int pokemonLevel, int pokemonEXP) {
         super(pokemonName, pokemonHealth, pokemonLevel, pokemonEXP);
     }
 }
